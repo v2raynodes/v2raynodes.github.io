@@ -310,9 +310,19 @@ tar -zxvf v2rayduyao.tar.gz
     </div>
 <h4>FAQ</h4>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>WinXray 的系统代理模式有哪些？</h5></div>
+    <div class="panel-heading"><h5>使用 Reality 协议后，客户端与服务端的密钥如何管理？</h5></div>
     <div class="panel-body">
-        WinXray 支持三种系统代理模式：全局、直连和 PAC 模式。全局模式代理所有流量；直连模式跳过代理；PAC 模式根据规则文件智能判断是否走代理。<hr />    </div>
+        Reality 使用公私钥对进行认证，应生成唯一的公私钥对并妥善保存私钥，公钥可部署在服务端配置中。避免在多个服务共享同一密钥，定期轮换密钥并通过安全通道传输公钥以防泄露。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Hysteria2 使用哪种加密算法？</h5></div>
+    <div class="panel-body">
+        Hysteria2 默认使用 AEAD 加密算法（如 ChaCha20-Poly1305），并可结合 TLS 层加密保障安全性。其设计兼顾速度与抗干扰能力，适合高延迟跨境网络环境。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Mihomo 是什么项目？</h5></div>
+    <div class="panel-body">
+        Mihomo 是 Clash Meta 的继任版本，也被称为 Clash.Meta 的社区分支。它优化了性能，支持更多协议如 Hysteria2、TUIC 等，同时提供更灵活的规则匹配系统，是目前非常流行的分流代理核心。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>Hiddify Next 用户流量配额如何设置？</h5></div>
@@ -320,9 +330,19 @@ tar -zxvf v2rayduyao.tar.gz
         管理员可为每个用户设置带宽和流量上限，超出限制可自动降速或阻止访问，保证服务器资源合理分配，避免单用户占用过多带宽，提高整体网络公平性和使用效率。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Mihomo 是什么项目？</h5></div>
+    <div class="panel-heading"><h5>Hiddify Next 如何设置用户带宽限制？</h5></div>
     <div class="panel-body">
-        Mihomo 是 Clash Meta 的继任版本，也被称为 Clash.Meta 的社区分支。它优化了性能，支持更多协议如 Hysteria2、TUIC 等，同时提供更灵活的规则匹配系统，是目前非常流行的分流代理核心。<hr />    </div>
+        管理员可为每个用户设置上传和下载带宽上限。超出限制可自动降速或阻止访问，保证服务器资源合理分配，避免单用户占用过多带宽，提高整体公平性和使用效率。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>Matsuri 如何通过节点测速选择最优线路？</h5></div>
+    <div class="panel-body">
+        Matsuri 会定期测速节点延迟和丢包率，结合策略组自动选择延迟低、稳定性高的节点。这样可以提升网页、视频和游戏访问速度，减少掉线和卡顿，优化整体体验。<hr />    </div>
+</div>
+<div class="panel panel-default">
+    <div class="panel-heading"><h5>WinXray 的系统代理模式有哪些？</h5></div>
+    <div class="panel-body">
+        WinXray 支持三种系统代理模式：全局、直连和 PAC 模式。全局模式代理所有流量；直连模式跳过代理；PAC 模式根据规则文件智能判断是否走代理。<hr />    </div>
 </div>
 <div class="panel panel-default">
     <div class="panel-heading"><h5>WinXray PAC 模式如何提高访问速度？</h5></div>
@@ -335,29 +355,9 @@ tar -zxvf v2rayduyao.tar.gz
         Shadowrocket 会测试节点延迟和丢包率，并根据结果排序。用户可快速选择延迟最低的节点访问网站或视频，提高连接速度和稳定性，优化整体网络体验。<hr />    </div>
 </div>
 <div class="panel panel-default">
-    <div class="panel-heading"><h5>Hysteria2 使用哪种加密算法？</h5></div>
-    <div class="panel-body">
-        Hysteria2 默认使用 AEAD 加密算法（如 ChaCha20-Poly1305），并可结合 TLS 层加密保障安全性。其设计兼顾速度与抗干扰能力，适合高延迟跨境网络环境。<hr />    </div>
-</div>
-<div class="panel panel-default">
     <div class="panel-heading"><h5>WinXray 的本地 PAC 模式与全局模式有什么区别？</h5></div>
     <div class="panel-body">
-        PAC 模式通过规则文件自动判定哪些域名走代理，能兼顾速度与便利；全局模式则所有流量都通过代理，适合调试或访问被完全屏蔽的网络。两者可在界面一键切换，根据需求灵活选择。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>使用 Reality 协议后，客户端与服务端的密钥如何管理？</h5></div>
-    <div class="panel-body">
-        Reality 使用公私钥对进行认证，应生成唯一的公私钥对并妥善保存私钥，公钥可部署在服务端配置中。避免在多个服务共享同一密钥，定期轮换密钥并通过安全通道传输公钥以防泄露。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Hiddify Next 如何设置用户带宽限制？</h5></div>
-    <div class="panel-body">
-        管理员可为每个用户设置上传和下载带宽上限。超出限制可自动降速或阻止访问，保证服务器资源合理分配，避免单用户占用过多带宽，提高整体公平性和使用效率。<hr />    </div>
-</div>
-<div class="panel panel-default">
-    <div class="panel-heading"><h5>Matsuri 如何通过节点测速选择最优线路？</h5></div>
-    <div class="panel-body">
-        Matsuri 会定期测速节点延迟和丢包率，结合策略组自动选择延迟低、稳定性高的节点。这样可以提升网页、视频和游戏访问速度，减少掉线和卡顿，优化整体体验。    </div>
+        PAC 模式通过规则文件自动判定哪些域名走代理，能兼顾速度与便利；全局模式则所有流量都通过代理，适合调试或访问被完全屏蔽的网络。两者可在界面一键切换，根据需求灵活选择。    </div>
 </div>
 <div class="panel panel-default mt-5">
     <div class="panel-heading">
@@ -405,15 +405,15 @@ tar -zxvf v2rayduyao.tar.gz
     </div>
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
-                        <li class="py-2"><a href="/free-nodes/2026-11-28-node-share.htm" title="「11月28日」最高速度21M/S，2026年Clash节点/Trojan节点/V2ray节点/Shadowrocket节点/Singbox节点/SSR节点每天更新免费机场订阅链接">「11月28日」最高速度21M/S，2026年Clash节点/Trojan节点/V2ray节点/Shadowrocket节点/Singbox节点/SSR节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-6-clash-node.htm" title="「11月6日」最高速度21.2M/S，2025年Clash节点/V2ray节点/Trojan节点/SSR节点/Singbox节点/Shadowrocket节点每天更新免费机场订阅链接">「11月6日」最高速度21.2M/S，2025年Clash节点/V2ray节点/Trojan节点/SSR节点/Singbox节点/Shadowrocket节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-12-free-v2ray.htm" title="「11月12日」最高速度22.4M/S，2026年Trojan节点/Singbox节点/V2ray节点/SSR节点/Shadowrocket节点/Clash节点每天更新免费机场订阅链接">「11月12日」最高速度22.4M/S，2026年Trojan节点/Singbox节点/V2ray节点/SSR节点/Shadowrocket节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-8-free-shadowrocket-node.htm" title="「11月8日」最高速度20.1M/S，2026年Singbox节点/SSR节点/Shadowrocket节点/Trojan节点/Clash节点/V2ray节点每天更新免费机场订阅链接">「11月8日」最高速度20.1M/S，2026年Singbox节点/SSR节点/Shadowrocket节点/Trojan节点/Clash节点/V2ray节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-11-26-free-node-subscribe.htm" title="「11月26日」最高速度21.1M/S，2026年Shadowrocket节点/Trojan节点/Singbox节点/SSR节点/Clash节点/V2ray节点每天更新免费机场订阅链接">「11月26日」最高速度21.1M/S，2026年Shadowrocket节点/Trojan节点/Singbox节点/SSR节点/Clash节点/V2ray节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-12-2-free-shadowrocket-node.htm" title="「12月2日」最高速度18.3M/S，2026年SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点/Singbox节点每天更新免费机场订阅链接">「12月2日」最高速度18.3M/S，2026年SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点/Singbox节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-subscribe-node-2026-11-21.htm" title="「11月21日」最高速度21.9M/S，2026年Trojan节点/SSR节点/Shadowrocket节点/Singbox节点/V2ray节点/Clash节点每天更新免费机场订阅链接">「11月21日」最高速度21.9M/S，2026年Trojan节点/SSR节点/Shadowrocket节点/Singbox节点/V2ray节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
                         <li class="py-2"><a href="/free-nodes/free-v2ray-subscribe-2026-11-15.htm" title="「11月15日」最高速度18M/S，2026年Singbox节点/SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点每天更新免费机场订阅链接">「11月15日」最高速度18M/S，2026年Singbox节点/SSR节点/Trojan节点/Shadowrocket节点/V2ray节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-high-speed-nodes-2026-12-1.htm" title="「12月1日」最高速度18.2M/S，2026年Singbox节点/Shadowrocket节点/SSR节点/V2ray节点/Trojan节点/Clash节点每天更新免费机场订阅链接">「12月1日」最高速度18.2M/S，2026年Singbox节点/Shadowrocket节点/SSR节点/V2ray节点/Trojan节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-16-clash-node.htm" title="「11月16日」最高速度20.9M/S，2026年Clash节点/Trojan节点/Singbox节点/SSR节点/V2ray节点/Shadowrocket节点每天更新免费机场订阅链接">「11月16日」最高速度20.9M/S，2026年Clash节点/Trojan节点/Singbox节点/SSR节点/V2ray节点/Shadowrocket节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-14-clash-node.htm" title="「11月14日」最高速度20.9M/S，2026年Clash节点/Shadowrocket节点/SSR节点/V2ray节点/Singbox节点/Trojan节点每天更新免费机场订阅链接">「11月14日」最高速度20.9M/S，2026年Clash节点/Shadowrocket节点/SSR节点/V2ray节点/Singbox节点/Trojan节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-12-4-free-node-subscribe.htm" title="「12月4日」最高速度21.5M/S，2026年Singbox节点/Shadowrocket节点/Trojan节点/SSR节点/Clash节点/V2ray节点每天更新免费机场订阅链接">「12月4日」最高速度21.5M/S，2026年Singbox节点/Shadowrocket节点/Trojan节点/SSR节点/Clash节点/V2ray节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/2026-11-22-clash-v2ray-ss-ssr.htm" title="「11月22日」最高速度22.9M/S，2026年Shadowrocket节点/Clash节点/V2ray节点/SSR节点/Trojan节点/Singbox节点每天更新免费机场订阅链接">「11月22日」最高速度22.9M/S，2026年Shadowrocket节点/Clash节点/V2ray节点/SSR节点/Trojan节点/Singbox节点每天更新免费机场订阅链接</a><hr /></li>
-                        <li class="py-2"><a href="/free-nodes/free-ssr-node-2026-11-25.htm" title="「11月25日」最高速度18.1M/S，2026年Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点/Clash节点每天更新免费机场订阅链接">「11月25日」最高速度18.1M/S，2026年Shadowrocket节点/V2ray节点/Trojan节点/Singbox节点/SSR节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-v2ray-subscribe-2026-12-13.htm" title="「12月13日」最高速度21M/S，2026年Singbox节点/Trojan节点/V2ray节点/Shadowrocket节点/SSR节点/Clash节点每天更新免费机场订阅链接">「12月13日」最高速度21M/S，2026年Singbox节点/Trojan节点/V2ray节点/Shadowrocket节点/SSR节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/free-subscribe-node-2026-12-3.htm" title="「12月3日」最高速度21.4M/S，2026年Singbox节点/Shadowrocket节点/SSR节点/Trojan节点/V2ray节点/Clash节点每天更新免费机场订阅链接">「12月3日」最高速度21.4M/S，2026年Singbox节点/Shadowrocket节点/SSR节点/Trojan节点/V2ray节点/Clash节点每天更新免费机场订阅链接</a><hr /></li>
+                        <li class="py-2"><a href="/free-nodes/2026-12-6-node-share.htm" title="「12月6日」最高速度19.1M/S，2026年SSR节点/Clash节点/V2ray节点/Trojan节点/Singbox节点/Shadowrocket节点每天更新免费机场订阅链接">「12月6日」最高速度19.1M/S，2026年SSR节点/Clash节点/V2ray节点/Trojan节点/Singbox节点/Shadowrocket节点每天更新免费机场订阅链接</a><hr /></li>
                         <li class="py-2"><a href="/free-nodes/free-clash-subscribe-2026-11-7.htm" title="「11月7日」最高速度20M/S，2025年V2ray节点/Shadowrocket节点/SSR节点/Clash节点/Trojan节点/Singbox节点每天更新免费机场订阅链接">「11月7日」最高速度20M/S，2025年V2ray节点/Shadowrocket节点/SSR节点/Clash节点/Trojan节点/Singbox节点每天更新免费机场订阅链接</a><hr /></li>
                     </ul>
     </div>
@@ -426,7 +426,7 @@ tar -zxvf v2rayduyao.tar.gz
     <div class="panel-body">
         <ul class="p-0 x-0" style="list-style: none;margin: 0;padding: 0;">
                         <li class="py-2">
-                <h4><span class="badge" style="float: right;">6</span> <a href="/date/2026-12/" title="2026-12 归档">2026-12</a></h4>
+                <h4><span class="badge" style="float: right;">13</span> <a href="/date/2026-12/" title="2026-12 归档">2026-12</a></h4>
             </li>
                         <li class="py-2">
                 <h4><span class="badge" style="float: right;">25</span> <a href="/date/2026-11/" title="2026-11 归档">2026-11</a></h4>
